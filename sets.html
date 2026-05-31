@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tea & Coffee Sets - Ceramoria</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    .products-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px; padding: 40px 5%; background: #F8F5F0;
+    }
+    article {
+      background: white; padding: 22px; border-radius: 18px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center;
+      transition: 0.35s; border: 1px solid transparent; position: relative;
+    }
+    article:hover { transform: translateY(-10px); border-color: #A66348; }
+    article img {
+      width: 100%; height: 240px; border-radius: 12px;
+      margin-bottom: 14px; object-fit: cover;
+      cursor: zoom-in; transition: transform 0.3s;
+    }
+    article img:hover { transform: scale(1.02); }
+    .fav-btn {
+      position: absolute; top: 14px; right: 14px;
+      background: white; border: none; border-radius: 50%;
+      width: 34px; height: 34px; font-size: 1rem;
+      cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: transform 0.2s;
+    }
+    .fav-btn:hover { transform: scale(1.2); }
+    .price { color: #A66348; font-weight: bold; margin: 10px 0; font-size: 1.1rem; }
+    .description { font-size: 0.83rem; color: #777; margin-bottom: 12px; }
+    .qty-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 12px; }
+    .qty-row label { font-size: 0.8rem; color: #999; }
+    .qty-row input { width: 52px; padding: 5px; text-align: center; border: 1.5px solid #ddd; border-radius: 8px; font-size: 0.88rem; }
+    .add-btn {
+      background: #A66348; color: white; border: none;
+      padding: 11px 15px; border-radius: 25px; cursor: pointer;
+      width: 100%; font-weight: 600; transition: 0.3s;
+      font-family: 'Poppins', sans-serif;
+    }
+    .add-btn:hover { background: #232C42; transform: translateY(-2px); }
+    .cart-summary {
+      position: fixed; bottom: 22px; left: 18px;
+      background: white; padding: 18px 20px; border-radius: 16px;
+      border-left: 5px solid #A66348; box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      z-index: 1000; min-width: 175px;
+    }
+    .cart-summary h4 { margin: 0 0 10px; font-family: 'Playfair Display', serif; color: #232C42; }
+    .cart-summary p { font-size: 0.82rem; color: #555; margin: 4px 0; }
+    #delivery-fee { display: block; margin-top: 5px; }
+    .view-cart-btn {
+      display: block; margin-top: 12px; background: #232C42; color: white;
+      text-decoration: none; padding: 8px 14px; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; text-align: center; transition: 0.3s;
+    }
+    .view-cart-btn:hover { background: #A66348; }
+    #imagePopup {
+      display: none; position: fixed; top: 0; left: 0;
+      width: 100%; height: 100%; background: rgba(0,0,0,0.88);
+      justify-content: center; align-items: center; z-index: 9999; cursor: zoom-out;
+    }
+    #bigImg { max-width: 90%; max-height: 88vh; border-radius: 14px; transition: transform 0.12s; }
+    #popup-hint { position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,0.55); font-size: 0.78rem; }
+    h2.page-title { text-align: center; padding: 45px 0 10px; color: #232C42; font-family: 'Playfair Display', serif; font-size: 2.2rem; }
+     /* --- FOOTER --- */
+        .creative-footer { background-color: #432a23; color: #fdfaf3; padding-top: 50px; }
+        .footer-content { display: flex; justify-content: space-around; flex-wrap: wrap; padding: 40px 10%; gap: 30px; }
+        .logo-text { font-size: 2.5rem; color: #A66348; }
+        .footer-section h4 { text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; color: var(--terracotta); }
+        .footer-section ul { list-style: none; padding: 0; }
+        .footer-section ul li a { color: #fdfaf3; text-decoration: none; opacity: 0.8; transition: 0.3s; }
+        .footer-section ul li a:hover { opacity: 1; color: var(--terracotta); padding-left: 5px; }
+        .footer-bottom { text-align: center; padding: 20px; background: #331f1a; font-size: 0.9rem; }
+    </style>
+  </style>
+</head>
+<body>
+
+  <h2 class="page-title">Tea & Coffee Sets</h2>
+<aside style="margin-bottom: 20px;">
+    <marquee behavior="scroll" direction="left" style="background: #fdfaf7; padding: 12px; color: #8b5e3c; font-family: 'Playfair Display', serif; border-bottom: 1px solid #d4a373;">
+        📢 Return Policy: You can return any ceramic item within 15 days. | 🚚 Shopping Guidelines: Free local delivery in Boumerdes for orders over 5000 DA!
+    </marquee>
+</aside>
+  <section class="products-container">
+
+    <article>
+      <button class="fav-btn" data-name="Algerian Heritage Set" onclick="toggleFav('Algerian Heritage Set', 40000, this)">🤍</button>
+      <h4>Algerian Heritage Set</h4>
+      <img src="images/tea2.jpg" alt="Algerian Heritage Set">
+      <p class="price">40,000 DA</p>
+      <p class="description">Authentic Algerian tea set with traditional patterns.</p>
+      <div class="qty-row"><label>Qty:</label><input type="number" min="1" value="1"></div>
+      <button class="add-btn" onclick="addToCart('Algerian Heritage Set', 40000, this)">Add to Cart 🛒</button>
+    </article>
+
+    <article>
+      <button class="fav-btn" data-name="Classic Algerian Tea" onclick="toggleFav('Classic Algerian Tea', 30000, this)">🤍</button>
+      <h4>Classic Algerian Tea</h4>
+      <img src="images/tea1.jpg" alt="Classic Algerian Tea">
+      <p class="price">30,000 DA</p>
+      <p class="description">Traditional tea set, handcrafted with precision.</p>
+      <div class="qty-row"><label>Qty:</label><input type="number" min="1" value="1"></div>
+      <button class="add-btn" onclick="addToCart('Classic Algerian Tea', 30000, this)">Add to Cart 🛒</button>
+    </article>
+
+    <article>
+      <button class="fav-btn" data-name="Royal Coffee Set" onclick="toggleFav('Royal Coffee Set', 40000, this)">🤍</button>
+      <h4>Royal Coffee Set</h4>
+      <img src="images/cof1.jpg" alt="Royal Coffee Set">
+      <p class="price">40,000 DA</p>
+      <p class="description">Elegant Algerian coffee set for guests and occasions.</p>
+      <div class="qty-row"><label>Qty:</label><input type="number" min="1" value="1"></div>
+      <button class="add-btn" onclick="addToCart('Royal Coffee Set', 40000, this)">Add to Cart 🛒</button>
+    </article>
+
+    <article>
+      <button class="fav-btn" data-name="Elite Coffee Collection" onclick="toggleFav('Elite Coffee Collection', 40000, this)">🤍</button>
+      <h4>Elite Coffee Collection</h4>
+      <img src="images/cof2.jpg" alt="Elite Coffee Collection">
+      <p class="price">40,000 DA</p>
+      <p class="description">Premium Algerian coffee set with gold details.</p>
+      <div class="qty-row"><label>Qty:</label><input type="number" min="1" value="1"></div>
+      <button class="add-btn" onclick="addToCart('Elite Coffee Collection', 40000, this)">Add to Cart 🛒</button>
+    </article>
+
+    <article>
+      <button class="fav-btn" data-name="Artisan Tea Set" onclick="toggleFav('Artisan Tea Set', 40000, this)">🤍</button>
+      <h4>Artisan Tea Set</h4>
+      <img src="images/tea3.jpg" alt="Artisan Tea Set">
+      <p class="price">40,000 DA</p>
+      <p class="description">Modernized Algerian tea set with artistic finish.</p>
+      <div class="qty-row"><label>Qty:</label><input type="number" min="1" value="1"></div>
+      <button class="add-btn" onclick="addToCart('Artisan Tea Set', 40000, this)">Add to Cart 🛒</button>
+    </article>
+
+  </section>
+
+  <aside class="cart-summary">
+    <div style="position:relative;display:inline-block;">
+      <h4>Shopping Cart 🛒</h4>
+      <span id="cart-badge" style="position:absolute;top:-8px;right:-10px;background:#A66348;color:white;border-radius:50%;width:18px;height:18px;font-size:0.65rem;display:none;align-items:center;justify-content:center;font-weight:700;"></span>
+    </div>
+    <p>Items: <strong><span id="item-count">0</span></strong></p>
+    <p>Total: <strong><span id="total-price">0</span> DA</strong></p>
+    <span id="delivery-fee"></span>
+    <a href="cart.html" class="view-cart-btn">View Cart →</a>
+    <a href="pottery-menu.html" style="font-size:0.72rem;color:#A66348;font-weight:bold;text-decoration:none;display:block;margin-top:8px;text-align:center;">← Back to Menu</a>
+  </aside>
+
+  <div id="imagePopup">
+    <img id="bigImg" alt="Zoomed">
+    <div id="popup-hint">Scroll to zoom · Click outside to close</div>
+  </div>
+
+  <script src="cart-system.js"></script>
+  <script>
+    const popup  = document.getElementById('imagePopup');
+    const bigImg = document.getElementById('bigImg');
+    let scale = 1;
+
+    document.querySelectorAll('article img').forEach(img => {
+      img.addEventListener('click', () => {
+        popup.style.display = 'flex';
+        bigImg.src = img.src;
+        scale = 1;
+        bigImg.style.transform = 'scale(1)';
+      });
+    });
+    popup.addEventListener('click', e => { if (e.target === popup) popup.style.display = 'none'; });
+    popup.addEventListener('wheel', e => {
+      e.preventDefault();
+      scale = Math.max(0.5, Math.min(4, scale + (e.deltaY < 0 ? 0.12 : -0.12)));
+      bigImg.style.transform = `scale(${scale})`;
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.fav-btn').forEach(btn => {
+        if (CeramoriaCart.isFavorite(btn.dataset.name)) btn.innerText = '❤️';
+      });
+    });
+  </script>
+  <footer class="creative-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h2 class="logo-text">Ceramoria<span>.</span></h2>
+                <p>Where clay meets passion.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Access</h4>
+                <ul>
+                    <li><a href="story.html">Our Story</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Location</h4>
+                <p>UMBB, Faculty of Science</p>
+                <p>Created by Student of group 4: Benamara Asma & Taleb ilham</p>
+                <p>Belabbes Radia & Amanignou Sagara</p>
+                <p>Our Email:ab8865392@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Crafted with ❤️ ceramoria@univ-boumerdes.dz</p>
+        </div>
+    </footer>
+</body>
+</html>

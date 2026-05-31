@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pottery Types - Ceramoria</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --primary-color: #A66348;
+            --dark-color: #232C42;
+            --bg-creamy: #FDFBF7;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background-color: var(--bg-creamy);
+            color: var(--dark-color);
+        }
+
+        /* عنوان الصفحة الجمالي */
+        .page-title {
+            text-align: center;
+            margin-top: 50px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .page-title h2 {
+            font-size: 2.5rem;
+            font-family: serif;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+
+        .page-title p {
+            color: #777;
+            font-style: italic;
+        }
+
+        /* حاوية البطاقات */
+        .sub-category-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 40px 10%;
+            flex-wrap: wrap;
+        }
+
+        /* تصميم البطاقات المطور */
+        .sub-card {
+            background: white;
+            border-radius: 15px;
+            width: 280px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+            text-align: center;
+            padding-bottom: 25px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .sub-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .sub-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--bg-creamy);
+        }
+
+        .sub-card h3 {
+            margin: 20px 0;
+            font-family: serif;
+            font-size: 1.4rem;
+            color: var(--dark-color);
+        }
+
+        /* الأزرار بالإنجليزية */
+        .sub-btn {
+            display: inline-block;
+            padding: 10px 25px;
+            background-color: var(--primary-color);
+            color: white !important;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .sub-btn:hover {
+            background-color: var(--dark-color);
+        }
+
+        /* العودة للقائمة الرئيسية */
+        .back-link {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .back-link a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1rem;
+            border-bottom: 1px solid transparent;
+            transition: 0.3s;
+        }
+
+        .back-link a:hover {
+            border-bottom: 1px solid var(--primary-color);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+         /* --- FOOTER --- */
+        .creative-footer { background-color: #432a23; color: #fdfaf3; padding-top: 50px; }
+        .footer-content { display: flex; justify-content: space-around; flex-wrap: wrap; padding: 40px 10%; gap: 30px; }
+        .logo-text { font-size: 2.5rem; color: #A66348; }
+        .footer-section h4 { text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; color: var(--terracotta); }
+        .footer-section ul { list-style: none; padding: 0; }
+        .footer-section ul li a { color: #fdfaf3; text-decoration: none; opacity: 0.8; transition: 0.3s; }
+        .footer-section ul li a:hover { opacity: 1; color: var(--terracotta); padding-left: 5px; }
+        .footer-bottom { text-align: center; padding: 20px; background: #331f1a; font-size: 0.9rem; }
+    </style>
+    </style>
+</head>
+<body>
+
+    <div class="page-title">
+        <h2>Pottery Types</h2>
+        <p>Choose your favorite handmade category</p>
+    </div>
+
+    <div class="sub-category-container">
+        <div class="sub-card">
+            <img src="images/sohon.jpg" alt="Ceramic Plates">
+            <h3>Plates</h3>
+            <a href="pots.html" class="sub-btn">Browse Collection</a>
+        </div>
+
+        <div class="sub-card">
+            <img src="images/finjan.jpg" alt="Ceramic Cups">
+            <h3>Cups</h3>
+            <a href="cups.html" class="sub-btn">Browse Collection</a>
+        </div>
+
+        <div class="sub-card">
+            <img src="images/sets.jpg" alt="Tea & Coffee Sets">
+            <h3>Tea & Coffee Sets</h3>
+            <a href="sets.html" class="sub-btn">Browse Collection</a>
+        </div>
+    </div>
+
+    <div class="back-link">
+        <a href="main.html">← Back to Main Menu</a>
+    </div>
+<footer class="creative-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h2 class="logo-text">Ceramoria<span>.</span></h2>
+                <p>Where clay meets passion.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Access</h4>
+                <ul>
+                    <li><a href="story.html">Our Story</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Location</h4>
+                <p>UMBB, Faculty of Science</p>
+                <p>Created by Student of group 4: Benamara Asma & Taleb ilham</p>
+                <p>Belabbes Radia & Amanignou Sagara</p>
+                <p>Our Email:ab8865392@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Crafted with ❤️ ceramoria@univ-boumerdes.dz</p>
+        </div>
+    </footer>
+</body>
+</html>

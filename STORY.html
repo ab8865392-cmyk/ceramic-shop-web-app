@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story - Ceramoria</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* General Styles - التنسيقات العامة */
+        body, html {
+            margin: 0; padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: #F8F5F0; /* Creamy luxury background */
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section - عنوان الصفحة */
+        .story-header {
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('images/1000132970.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #F8F5F0;
+        }
+
+        .story-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            margin: 0;
+        }
+
+        /* Sections Layout - ترتيب الأقسام */
+        .content-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 80px 10%;
+            gap: 50px;
+        }
+
+        .content-section:nth-child(even) {
+            flex-direction: row-reverse;
+            background-color: #EFEBE4; /* Subtle contrast for sections */
+        }
+
+        .text-box { width: 45%; }
+        .image-box { width: 45%; }
+
+        .image-box img, .image-box video {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            transition: transform 0.5s ease;
+        }
+
+        .image-box img:hover { transform: scale(1.03); }
+
+        /* Typography - الخطوط والعبارات */
+        .step-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: #A66348;
+            font-style: italic;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .text-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #232C42;
+            margin-bottom: 20px;
+        }
+
+        .text-box p {
+            line-height: 1.8;
+            color: #555;
+            font-size: 1.1rem;
+        }
+
+        /* Footer Stamp - لمسة الختام */
+        .footer-stamp {
+            text-align: center;
+            padding: 100px 0;
+            background-color: #232C42;
+            color: white;
+        }
+
+        .btn-back {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 40px;
+            background-color: #A66348;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-back:hover { background-color: #F8F5F0; color: #232C42; }
+
+    </style>
+</head>
+<body>
+
+    <header class="story-header">
+        <h1>Our Story</h1>
+        <p>A journey from the earth of Boumerdes to your heart</p>
+    </header>
+
+    <section class="content-section">
+        <div class="text-box">
+            <span class="step-number">Phase 01</span>
+            <h2>Pure Origins</h2>
+            <p>Every masterpiece begins with the touch of the earth. We source our clay from local Algerian mountains, ensuring an authentic and organic foundation for every piece we create.</p>
+        </div>
+        <div class="image-box">
+            <img src="images/1000132970.jpg" alt="Hands kneading clay">
+        </div>
+    </section>
+    <section class="content-section">
+        <div class="text-box">
+            <span class="step-number">Phase 02</span>
+            <h2>Dancing Hands</h2>
+            <p>On the pottery wheel, time slows down. Our artisans transform raw clay into elegant silhouettes, balancing focus and motion to breathe soul into the material.</p>
+        </div>
+        <div class="image-box">
+            <video autoplay muted loop playsinline>
+                <source src="images/1000132971.mp4" type="video/mp4">
+            </video>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="text-box">
+            <span class="step-number">Phase 03</span>
+            <h2>Creative Chaos</h2>
+            <p>Details matter. In our studio, we use specialized tools and vibrant glazes to add character. Every brushstroke is a promise of uniqueness and high-quality craftsmanship.</p>
+        </div>
+        <div class="image-box">
+            <img src="images/1000132972.jpg" alt="Art tools and glazes">
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="text-box">
+            <span class="step-number">Final Phase</span>
+            <h2>The Masterpiece</h2>
+            <p>The journey ends with a piece that tells a story. Elegant, durable, and blooming with beauty—ready to find its place in your home.</p>
+        </div>
+        <div class="image-box">
+            <img src="images/1000132973.jpg" alt="Final ceramic product">
+        </div>
+    </section>
+
+    <div class="footer-stamp">
+        <h3>Handmade with Love in Algeria</h3>
+        <p>Thank you for being part of our artistic journey.</p>
+        <a href="main.html" class="btn-back">Back to Boutique</a>
+    </div>
+
+</body>
+</html>

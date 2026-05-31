@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Feedback - Ceramoria</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --clay-color: #A66348;
+            --navy-dark: #232C42;
+            --cream-bg: #F8F5F0;
+        }
+
+        body {
+            background-color: var(--cream-bg);
+            font-family: 'Poppins', sans-serif;
+            margin: 0; padding: 50px 20px;
+            display: flex; flex-direction: column; align-items: center;
+        }
+
+        .feedback-header { text-align: center; margin-bottom: 50px; }
+        .feedback-header h1 { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--navy-dark); }
+
+        /* Form Container Styling */
+        .feedback-form-container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            width: 100%; max-width: 500px;
+            margin-bottom: 60px;
+        }
+
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; margin-bottom: 8px; font-weight: bold; color: var(--navy-dark); }
+        
+        .input-field {
+            width: 100%; padding: 12px; border-radius: 10px;
+            border: 1px solid #ddd; outline: none; transition: 0.3s;
+            box-sizing: border-box;
+        }
+
+        .input-field:focus { border-color: var(--clay-color); box-shadow: 0 0 10px rgba(166,99,72,0.1); }
+
+        .submit-btn {
+            width: 100%; padding: 15px; border-radius: 10px; border: none;
+            background: var(--clay-color); color: white; font-weight: bold;
+            cursor: pointer; transition: 0.3s;
+        }
+
+        .submit-btn:hover { background: var(--navy-dark); transform: scale(1.02); }
+
+        /* Testimonials Display Grid */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px; width: 100%; max-width: 1000px;
+        }
+
+        .review-card {
+            background: white; padding: 25px; border-radius: 15px;
+            border-left: 5px solid var(--clay-color);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.02);
+            transition: 0.4s;
+        }
+
+        .review-card:hover { transform: translateY(-10px); background: var(--navy-dark); color: white; }
+
+        .stars { color: #FFD700; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="feedback-header">
+        <h1>Voices of Ceramoria</h1>
+        <p>Your thoughts shape our art</p>
+    </div>
+
+    <div class="feedback-form-container">
+        <form id="feedbackForm">
+            <div class="input-group">
+                <label>Your Name</label>
+                <input type="text" class="input-field" placeholder="Full Name" required>
+            </div>
+            <div class="input-group">
+                <label>Your Experience</label>
+                <textarea class="input-field" rows="4" placeholder="Tell us about your piece..."></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Post Feedback</button>
+        </form>
+    </div>
+
+    <div class="reviews-grid">
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"The texture of the Royal Vase is incredible. It's now the center piece of my living room!"</p>
+            <strong style="display:block; margin-top:10px;">- Sarah A.</strong>
+        </div>
+
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"Fast delivery to Algiers and the packaging was super secure. Highly recommended!"</p>
+            <strong style="display:block; margin-top:10px;">- Ahmed K.</strong>
+        </div>
+    </div>
+    <a href="main.html" style="margin-top: 50px; text-decoration: none; color: var(--clay-color); font-weight: bold;">← Back to Boutique</a>
+
+</body>
+</html>

@@ -1,0 +1,18 @@
+<form id="loginForm">
+    <input type="text" placeholder="Username" required>
+    <input type="password" placeholder="Password" required>
+    
+    <button type="submit" class="auth-btn">Login to Ceramoria</button>
+</form>
+
+<script>
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault(); // منع الصفحة من التحديث
+    
+    // 1. إخبار المتصفح أن المستخدم سجل دخوله بنجاح (مهم لسلة المشتريات لاحقاً)
+    localStorage.setItem('isLoggedIn', 'true');
+    
+    // 2. الانتقال فوراً إلى الصفحة الرئيسية
+    window.location.href = "main.html"; 
+});
+</script>

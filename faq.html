@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - Ceramoria Support</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Variables for consistent branding */
+        :root {
+            --primary-clay: #A66348;
+            --deep-navy: #232C42;
+            --soft-cream: #F8F5F0;
+            --transition-speed: 0.4s;
+        }
+
+        body {
+            background-color: var(--soft-cream);
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 50px 20px;
+        }
+
+        /* Header styling */
+        .faq-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .faq-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--deep-navy);
+            margin: 0;
+        }
+
+        .faq-header p {
+            color: var(--primary-clay);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        /* FAQ Container */
+        .faq-wrapper {
+            width: 100%;
+            max-width: 700px;
+        }
+
+        /* Individual Question Card Styling */
+        .faq-item {
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: var(--transition-speed);
+        }
+
+        /* Interaction effect for cards */
+        .faq-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(166, 99, 72, 0.1);
+        }
+
+        /* Trigger Button Styling */
+        .faq-trigger {
+            width: 100%;
+            padding: 25px;
+            background: none;
+            border: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            text-align: left;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--deep-navy);
+            transition: var(--transition-speed);
+        }
+
+        /* Icon rotation on click */
+        .faq-trigger span {
+            display: inline-block;
+            transition: var(--transition-speed);
+            color: var(--primary-clay);
+            font-size: 1.5rem;
+        }
+
+        .faq-item.active .faq-trigger span {
+            transform: rotate(45deg);
+        }
+
+        /* Content Panel Styling */
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0, 1, 0, 1);
+            background: #fafafa;
+        }
+
+        .faq-item.active .faq-content {
+            max-height: 1000px; /* Large value to allow expansion */
+            transition: max-height 0.5s cubic-bezier(1, 0, 1, 0);
+        }
+
+        .faq-content p {
+            padding: 0 25px 25px 25px;
+            margin: 0;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Return Button */
+        .nav-link {
+            margin-top: 40px;
+            text-decoration: none;
+            color: var(--deep-navy);
+            font-weight: bold;
+            border-bottom: 2px solid var(--primary-clay);
+            padding-bottom: 5px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-clay);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="faq-header">
+        <h1>Common Queries</h1>
+        <p>Curated support for our collectors</p>
+    </header>
+    <main class="faq-wrapper">
+        
+        <div class="faq-item">
+            <button class="faq-trigger" onclick="toggleAccordion(this)">
+                Is the ceramic safe for food and drinks?
+                <span>+</span>
+            </button>
+            <div class="faq-content">
+                <p>Yes, all Ceramoria pieces are finished with 100% lead-free, food-safe glazes. They are perfectly safe for hot coffee, tea, or any gourmet meal.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-trigger" onclick="toggleAccordion(this)">
+                How is the pottery packaged for shipping?
+                <span>+</span>
+            </button>
+            <div class="faq-content">
+                <p>We use a triple-layer protection system. Each piece is bubble-wrapped, placed in a reinforced box, and surrounded by eco-friendly cushioning to survive the journey to your doorstep.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-trigger" onclick="toggleAccordion(this)">
+                Can I order a custom-designed piece?
+                <span>+</span>
+            </button>
+            <div class="faq-content">
+                <p>We love collaborations! You can request custom engravings or specific color palettes. Please contact our studio at least 3 weeks in advance for custom commissions.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <a href="main.html" class="nav-link">Return to Shop</a>
+
+    <script>
+        function toggleAccordion(element) {
+            // Get the parent item
+            const item = element.parentElement;
+            
+            // Close all other items for a clean UI
+            document.querySelectorAll('.faq-item').forEach(el => {
+                if (el !== item) el.classList.remove('active');
+            });
+
+            // Toggle current item
+            item.classList.toggle('active');
+        }
+    </script>
+
+</body>
+</html>

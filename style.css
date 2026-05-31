@@ -1,0 +1,221 @@
+:root {
+    --terracotta: #A66348;
+    --indigo: #232C42;
+    --sandstone: #C9A983;
+    --creamy: #F8F5F0;
+    --white: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Playfair Display', serif; }
+
+/* --- Top Bar: Balanced & Spacious --- */
+.top-bar {
+    background-color: var(--white);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 5%; /* مساحة مريحة للأيقونات */
+    border-bottom: 1px solid #ddd;
+}
+
+.search-section {
+    display: flex;
+    align-items: center;
+    background: #f0f0f0;
+    border-radius: 20px;
+    padding: 5px 15px;
+    width: 35%;
+}
+
+.search-section input {
+    border: none;
+    background: transparent;
+    outline: none;
+    width: 100%;
+    padding: 8px;
+    font-size: 0.9rem;
+}
+
+.icons-section { display: flex; gap: 25px; font-size: 1.3rem; }
+.icon-item { position: relative; cursor: pointer; color: var(--indigo); }
+
+/* --- Wavy Logo Animation (The Worm/Wave effect) --- */
+.ceramoria-hero-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.ceramoria-hero-logo span {
+    display: inline-block;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 5rem;
+    color: var(--terracotta);
+    animation: wavyWorm 2s infinite ease-in-out;
+}
+
+/* توزيع الحركة على الحروف لتبدو كالدودة المتموجة */
+.ceramoria-hero-logo span:nth-child(1) { animation-delay: 0.1s; }
+.ceramoria-hero-logo span:nth-child(2) { animation-delay: 0.2s; }
+.ceramoria-hero-logo span:nth-child(3) { animation-delay: 0.3s; }
+.ceramoria-hero-logo span:nth-child(4) { animation-delay: 0.4s; }
+.ceramoria-hero-logo span:nth-child(5) { animation-delay: 0.5s; }
+.ceramoria-hero-logo span:nth-child(6) { animation-delay: 0.6s; }
+.ceramoria-hero-logo span:nth-child(7) { animation-delay: 0.7s; }
+.ceramoria-hero-logo span:nth-child(8) { animation-delay: 0.8s; }
+.ceramoria-hero-logo span:nth-child(9) { animation-delay: 0.9s; }
+
+@keyframes wavyWorm {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); color: var(--indigo); } /* تموج للأعلى وتغير بسيط في اللون */
+}
+
+/* --- Hero Section & Others --- */
+.hero-section {
+    height: 400px;
+    background: var(--creamy);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.sub-nav { background: var(--indigo); padding: 12px 5%; display: flex; justify-content: center; gap: 30px; }
+.sub-nav a { color: white; text-decoration: none; font-weight: bold; font-size: 0.9rem; }
+
+.spring-sale-marquee {
+    background: var(--terracotta);
+    color: white;
+    padding: 10px 0;
+    font-weight: bold;
+}
+/* --- Ceramoria New Sections Style --- */
+
+/* 1. About Us Section */
+.about-section {
+    padding: 80px 10%;
+    background-color: var(--creamy); /* يستخدم لونك الكريمي الأصلي */
+    text-align: center;
+}
+
+.about-content h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--terracotta); /* يستخدم لونك التيراكوتا */
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.about-content p {
+    color: var(--indigo);
+    line-height: 1.8;
+    max-width: 800px;
+    margin: auto;
+}
+
+/* 2. Decathlon Style Info Bar (Services) */
+.info-bar {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: var(--white);
+    padding: 50px 5%;
+    border-top: 1px solid #ddd;
+    flex-wrap: wrap; /* لجعلها متجاوبة مع الهاتف */
+}
+
+.info-item {
+    text-align: center;
+    flex: 1;
+    min-width: 250px;
+    margin: 15px;
+}
+
+.info-item h4 {
+    color: var(--indigo);
+    margin: 10px 0;
+    font-size: 1.2rem;
+}
+
+.info-item p {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* 3. Side Menu Drawer */
+.side-menu {
+    height: 100%;
+    width: 0;
+    position: fixed;
+    z-index: 9999;
+    top: 0;
+    left: 0;
+    background-color: var(--indigo);
+    overflow-x: hidden;
+    transition: 0.5s;
+    padding-top: 60px;
+}
+
+.side-menu a {
+    padding: 15px 32px;
+    text-decoration: none;
+    font-size: 1.2rem;
+    color: var(--white);
+    display: block;
+    transition: 0.3s;
+}
+
+.side-menu a:hover {
+    background-color: var(--terracotta);
+}
+
+.side-menu .close-btn {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 36px;
+    cursor: pointer;
+}
+/* --- New Sections Styling --- */
+.about-section {
+    padding: 60px 10%;
+    background-color: #F8F5F0; /* اللون الكريمي */
+    text-align: center;
+    margin-top: 20px;
+}
+.about-content h2 {
+    color: #A66348; /* لون التيراكوتا */
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+}
+
+.info-bar {
+    display: flex; /* هذا السطر هو الذي سيجعلها بجانب بعضها */
+    justify-content: space-around;
+    align-items: center;
+    background-color: #ffffff;
+    padding: 40px 5%;
+    border-top: 1px solid #ddd;
+    flex-wrap: wrap; /* لجعلها متجاوبة مع الجوال */
+}
+.info-item {
+    text-align: center;
+    flex: 1;
+    min-width: 250px;
+}
+.info-item h4 { color: #232C42; margin: 10px 0; }
+.info-item p { color: #666; font-size: 0.9rem; }
+
+/* --- Side Menu Styling --- */
+.side-menu {
+    height: 100%; width: 0; position: fixed; z-index: 9999;
+    top: 0; left: 0; background-color: #232C42;
+    overflow-x: hidden; transition: 0.5s; padding-top: 60px;
+}
+.side-menu a {
+    padding: 15px 32px; text-decoration: none; font-size: 1.2rem;
+    color: white; display: block; transition: 0.3s;
+}
+.side-menu a:hover { background-color: #A66348; }
+.side-menu .close-btn { position: absolute; top: 20px; right: 25px; font-size: 36px; cursor: pointer; color: white; }
+

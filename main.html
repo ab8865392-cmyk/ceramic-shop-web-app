@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ceramoria - Home</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- GLOBAL VARIABLES & RESET --- */
+        :root {
+            --terracotta: #A66348;
+            --indigo: #232C42;
+            --creamy: #F8F5F0;
+            --white: #ffffff;
+        }
+
+        body { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Segoe UI', sans-serif; 
+            background-color: var(--creamy); 
+        }
+
+        /* --- HEADER SECTION --- */
+        .top-bar {
+            background-color: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 5%;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        /* --- Interactive Burger Menu- */
+        .menu-wrapper { 
+            cursor: pointer; 
+            display: inline-block; 
+            z-index: 3000;
+        }
+        .bar1, .bar2, .bar3 { 
+            width: 25px; 
+            height: 3px; 
+            background-color: var(--indigo); 
+            margin: 5px 0; 
+            transition: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); 
+        }
+        
+        /* X */
+        .change .bar1 { transform: translateY(8px) rotate(405deg); }
+        .change .bar2 { opacity: 0; transform: translateX(-20px); }
+        .change .bar3 { transform: translateY(-8px) rotate(-405deg); }
+
+        .search-section {
+            display: flex; align-items: center; background: #f5f5f5;
+            border-radius: 25px; padding: 5px 20px; width: 35%; border: 1px solid #ddd;
+        }
+        .search-section input { border: none; background: transparent; outline: none; width: 100%; padding: 8px; }
+
+        .icons-section { display: flex; gap: 25px; font-size: 1.3rem; }
+        .icon-item { position: relative; cursor: pointer; color: var(--indigo); }
+        .badge { 
+            position: absolute; top: -8px; right: -10px; background: var(--terracotta); 
+            color: white; font-size: 0.7rem; padding: 2px 6px; border-radius: 50%; 
+        }
+
+        .sub-nav { 
+            background: var(--indigo); 
+            padding: 12px 5%; 
+            display: flex; 
+            justify-content: center; 
+            gap: 40px; 
+        }
+        .sub-nav a { color: white; text-decoration: none; font-weight: bold; font-size: 0.9rem; text-transform: uppercase; }
+
+        .spring-sale-marquee { 
+            background: var(--terracotta); 
+            color: white; 
+            padding: 10px 0; 
+            font-weight: bold; 
+            border-bottom: 2px solid var(--indigo); 
+        }
+
+        /* --- HERO SECTION --- */
+        .hero-section { 
+            height: 350px; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+        }
+        .ceramoria-hero-logo { display: flex; gap: 2px; }
+        .ceramoria-hero-logo span {
+            display: inline-block; 
+            font-family: 'Playfair Display', serif; 
+            font-weight: 900;
+            font-size: 5.5rem; 
+            color: var(--terracotta); 
+            animation: wavyWorm 2s infinite ease-in-out;
+        }
+        
+        .ceramoria-hero-logo span:nth-child(odd) { animation-delay: 0.2s; }
+        .ceramoria-hero-logo span:nth-child(even) { animation-delay: 0.5s; }
+
+        @keyframes wavyWorm {
+            0%, 100% { transform: translateY(0); color: var(--terracotta); }
+            50% { transform: translateY(-20px); color: var(--indigo); }
+        }
+
+        /* --- MAIN CATALOG --- */
+        .categories-grid { display: flex; justify-content: center; gap: 30px; padding: 50px 5%; flex-wrap: wrap; }
+        .category-card { 
+            background: white; border-radius: 20px; width: 300px; overflow: hidden; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition: 0.4s; text-align: center; 
+            cursor: pointer; text-decoration: none; color: inherit; display: block;
+        }
+        .category-card:hover { transform: translateY(-10px); }
+        .category-card img { width: 100%; height: 220px; object-fit: cover; }
+        .category-btn { 
+            display: inline-block; background: var(--terracotta); color: white; 
+            padding: 12px 25px; text-decoration: none; border-radius: 8px; margin: 20px 0; font-weight: bold; 
+        }
+
+        /* --- SIDE MENU --- */
+        .side-menu {
+            height: 100%; width: 0; position: fixed; z-index: 2000;
+            top: 0; left: 0; background-color: var(--indigo);
+            overflow-x: hidden; transition: 0.5s; padding-top: 100px;
+        }
+        .side-menu a { padding: 15px 30px; text-decoration: none; color: white; display: block; font-size: 1.2rem; transition: 0.3s; }
+        .side-menu a:hover { background-color: var(--terracotta); padding-left: 40px; }
+
+        /* --- OTHER SECTIONS --- */
+        .info-bar { display: flex; justify-content: space-around; background-color: var(--white); padding: 40px 5%; border-top: 1px solid #ddd; flex-wrap: wrap; }
+        .info-item { text-align: center; flex: 1; min-width: 200px; }
+        .info-item h4 { color: var(--indigo); margin-top: 10px; }
+
+        .about-section { padding: 60px 10%; background-color: var(--creamy); text-align: center; }
+        .about-content h2 { color: var(--terracotta); font-family: 'Playfair Display', serif; font-size: 2.5rem; }
+
+        .mid-video-divider { position: relative; width: 100%; height: 450px; overflow: hidden; display: flex; align-items: center; justify-content: center; margin: 50px 0; }
+        .content-video { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); min-width: 100%; min-height: 100%; object-fit: cover; z-index: 1; }
+        .overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4); z-index: 2; }
+        .video-text { position: relative; z-index: 3; text-align: center; color: #F8F5F0; }
+        .video-text h3 { font-size: 3rem; font-family: 'Playfair Display', serif; }
+
+        /* --- FOOTER --- */
+        .creative-footer { background-color: #432a23; color: #fdfaf3; padding-top: 50px; }
+        .footer-content { display: flex; justify-content: space-around; flex-wrap: wrap; padding: 40px 10%; gap: 30px; }
+        .logo-text { font-size: 2.5rem; color: #A66348; }
+        .footer-section h4 { text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; color: var(--terracotta); }
+        .footer-section ul { list-style: none; padding: 0; }
+        .footer-section ul li a { color: #fdfaf3; text-decoration: none; opacity: 0.8; transition: 0.3s; }
+        .footer-section ul li a:hover { opacity: 1; color: var(--terracotta); padding-left: 5px; }
+        .footer-bottom { text-align: center; padding: 20px; background: #331f1a; font-size: 0.9rem; }
+
+        /* --- ASIDE --- */
+        .cart-summary-aside { position: fixed; right: 10px; top: 50%; transform: translateY(-50%); background: white; padding: 15px; z-index: 1000; width: 120px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-right: 5px solid var(--terracotta); text-align: center; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="top-bar">
+            <div class="menu-wrapper" onclick="toggleMenu(this)">
+                <div class="bar1"></div>
+                <div class="bar2"></div>
+                <div class="bar3"></div>
+            </div>
+            
+            <div class="search-section">
+                <input type="text" id="searchInput" placeholder="Search ceramics..."
+                onkeyup="searchproducts()">
+                <span>🔍</span>
+            </div>
+            
+            <div class="icons-section">
+                <a href="index.html" class="icon-item" style="text-decoration: none; color: inherit;">👤</a>
+                <a href="favorites.html" class="icon-item" style="text-decoration: none; color: inherit;">
+                    ❤️<span class="badge" id="fav-count"></span>
+                </a>
+                <a href="cart.html" class="icon-item" style="text-decoration: none; color: inherit;">
+                    🛒<span class="badge" id="cart-count"></span>
+                </a>
+            </div>
+        </div>
+
+        <nav class="sub-nav">
+            <a href="STORY.html">Our story</a> 
+            <a href="faq.html">FAQ</a>
+            <a href="feedback.html">Feedback</a>
+            <a href="Contact.html">Contact</a>
+        </nav>
+
+        <marquee class="spring-sale-marquee" scrollamount="10">
+            🌸 SPRING SALE: UP TO 25% OFF ON ALL CERAMIC SETS! 🌸 SHOP NOW 🌸
+        </marquee>
+    </header>
+
+    <div id="mySidenav" class="side-menu">
+        <a href="main.html">Home</a>
+        <a href="pottery-menu.html">Luxury Collection</a>
+        <a href="coming-soon.html">coming soon</a>
+        <a href="#">Our Workshop</a>
+        <a href="feedback.html">Feedback</a>
+        <a href="index.html" style="color: var(--terracotta);">Logout</a>
+    </div>
+
+    <section class="hero-section">
+        <div class="ceramoria-hero-logo">
+            <span>C</span><span>e</span><span>r</span><span>a</span><span>m</span><span>o</span><span>r</span><span>i</span><span>a</span>
+        </div>
+        <p style="font-style: italic; color: #666; margin-top: 10px;">Exquisite Pottery for Modern Living</p>
+    </section>
+
+    <main class="categories-grid">
+        <a href="pottery-menu.html" class="category-card">
+            <img src="images/pottery.jpg" alt="Luxury Pots">
+            <h3>Luxury Pots</h3>
+            <span class="category-btn">Browse Pots</span>
+        </a>
+        <a href="decoration.html" class="category-card">
+            <img src="images/decor.jpg" alt="Home Decor">
+            <h3>Home Decor</h3>
+            <span class="category-btn">Browse Decor</span>
+        </a>
+        <a href="tools.html" class="category-card">
+            <img src="images/tools.jpg" alt="Crafting Tools">
+            <h3>Crafting Tools</h3>
+            <span class="category-btn">Browse Tools</span>
+        </a>
+    </main>
+
+    <aside class="cart-summary-aside">
+        <h5 style="color: var(--terracotta); margin: 0 0 8px 0; font-size: 0.85rem;">🌸 Offer</h5>
+        <p style="font-size: 0.72rem; color: #555; line-height: 1.5;">
+            Free shipping<br>on orders above<br><strong style="color: var(--terracotta);">15,000 DA</strong>
+        </p>
+        <a href="pottery-menu.html" style="display:block; margin-top:10px; background:#A66348; color:white; text-decoration:none; padding:6px 10px; border-radius:8px; font-size:0.72rem; font-weight:bold;">Shop Now</a>
+    </aside>
+
+    <section class="about-section">
+        <div class="about-content">
+            <h2>Our Craft</h2>
+            <p>Welcome to <strong>Ceramoria</strong>, where engineering meets art. Every piece is meticulously handcrafted based in <strong>Boumerdes</strong>.</p>
+        </div>
+    </section>
+
+    <section class="mid-video-divider">
+        <div class="overlay"></div>
+        <video autoplay muted loop playsinline class="content-video">
+            <source src="vid.mp4" type="video/mp4">
+        </video>
+        <div class="video-text">
+            <h3>Artistry in Every Detail</h3>
+            <p>From the heart of Boumerdes to your home</p>
+        </div>
+    </section>
+
+    <section class="info-bar">
+        <div class="info-item"><i>🚚</i><h4>Nationwide Shipping</h4><p>Fast and safe delivery</p></div>
+        <div class="info-item"><i>🏺</i><h4>Handmade Quality</h4><p>100% handcrafted</p></div>
+        <div class="info-item"><i>🔒</i><h4>Secure Shopping</h4><p>Cash on delivery</p></div>
+    </section>
+
+    <footer class="creative-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h2 class="logo-text">Ceramoria<span>.</span></h2>
+                <p>Where clay meets passion.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Access</h4>
+                <ul>
+                    <li><a href="story.html">Our Story</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Location</h4>
+                <p>UMBB, Faculty of Science</p>
+                <p>Created by Student of group 4: Benamara Asma & Taleb ilham</p>
+                <p>Belabbes Radia & Amanignou Sagara</p>
+                <p>Our Email:ab8865392@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Crafted with ❤️ ceramoria@univ-boumerdes.dz</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu(x) {
+            // تفعيل حركة الأيقونة اللولبية
+            x.classList.toggle("change");
+            
+            // فتح أو إغلاق القائمة الجانبية
+            const nav =  document.getElementById("mySidenav");
+            if (nav.style.width === "250px") {
+                nav.style.width = "0";
+            } else {
+                nav.style.width = "250px";
+            }
+        }
+        
+    </script>
+</body>
+</html>

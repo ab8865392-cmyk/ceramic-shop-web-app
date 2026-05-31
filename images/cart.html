@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Cart — Ceramoria</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<a href="favorites.html"><i class="far fa-heart"></i></a>
+  <style>
+    /* ── المتغيرات الأساسية للألوان ── */
+    :root {
+      --clay:   #A66348;
+      --navy:   #232C42;
+      --cream:  #F8F5F0;
+      --cream2: #EDE9E2;
+      --white:  #ffffff;
+      --green:  #27ae60;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--cream);
+      min-height: 100vh;
+      color: var(--navy);
+    }
+
+    /* ── خلفية حبيبية خفيفة للجمالية ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0; opacity: 0.5;
+    }
+
+    /* ── شريط التنقل العلوي ── */
+    .top-nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(248,245,240,0.92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(166,99,72,0.12);
+      padding: 18px 5%;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; color: var(--clay);
+      text-decoration: none;
+    }
+    .nav-back {
+      display: flex; align-items: center; gap: 8px;
+      color: var(--navy); text-decoration: none;
+      font-size: 0.85rem; font-weight: 500;
+      padding: 8px 18px;
+      border: 1px solid rgba(35,44,66,0.15);
+      border-radius: 50px; transition: all 0.3s;
+    }
+    .nav-back:hover { background: var(--navy); color: var(--white); }
+
+    /* ── تخطيط الصفحة ── */
+    .page-wrapper {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 50px 5% 100px;
+      position: relative; z-index: 1;
+    }
+
+    /* ── عنوان الصفحة ── */
+    .cart-header { margin-bottom: 40px; animation: fadeUp 0.5s ease both; }
+    .cart-header .eyebrow {
+      font-size: 0.75rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--clay);
+      margin-bottom: 8px; display: block;
+    }
+    .cart-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3rem); color: var(--navy);
+    }
+    .cart-count-badge {
+      display: inline-block; background: var(--clay);
+      color: white; font-size: 0.72rem; font-weight: 600;
+      padding: 3px 12px; border-radius: 50px;
+      margin-left: 12px; vertical-align: middle;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* ── حالة السلة الفارغة ── */
+    .empty-state {
+      text-align: center; padding: 80px 20px;
+      animation: fadeUp 0.5s ease both;
+    }
+    .empty-icon {
+      width: 90px; height: 90px; margin: 0 auto 25px;
+      background: var(--cream2); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem;
+    }
+    .empty-state h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem; margin-bottom: 10px;
+    }
+    .empty-state p { color: #888; margin-bottom: 30px; }
+    .btn-shop {
+      display: inline-block; padding: 14px 35px;
+      background: var(--clay); color: white;
+      border-radius: 50px; text-decoration: none;
+      font-weight: 600; transition: all 0.3s;
+    }
+    .btn-shop:hover { background: var(--navy); transform: translateY(-3px); }
+
+    /* ── قائمة المنتجات ── */
+    #cart-list { display: flex; flex-direction: column; gap: 14px; margin-bottom: 35px; }
+
+    /* ── بطاقة منتج واحد ── */
+    .cart-item {
+      background: var(--white); border-radius: 18px;
+      padding: 18px 22px;
+      display: flex; align-items: center; gap: 18px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.04);
+      border: 1px solid rgba(166,99,72,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+      animation: slideIn 0.35s ease both;
+    }
+    .cart-item:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.07); }
+
+    /* صورة مصغرة للمنتج */
+    .item-thumb {
+      width: 68px; height: 68px; border-radius: 12px;
+      object-fit: cover; flex-shrink: 0;
+    }
+    .item-thumb-placeholder {
+      width: 68px; height: 68px; border-radius: 12px;
+      background: var(--cream2); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    /* معلومات المنتج */
+    .item-info { flex: 1; min-width: 0; }
+    .item-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; color: var(--navy);
+      margin-bottom: 3px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .item-label { font-size: 0.72rem; color: #bbb; text-transform: uppercase; letter-spacing: 0.08em; }
+    .item-price { font-size: 1.05rem; font-weight: 600; color: var(--clay); white-space: nowrap; }
+
+    /* زر الحذف */
+    .remove-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1.5px solid rgba(166,99,72,0.2);
+      background: transparent; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: var(--clay);
+      transition: all 0.25s; flex-shrink: 0;
+    }
+    .remove-btn:hover { background: #fff0eb; border-color: var(--clay); transform: rotate(90deg) scale(1.1); }
+
+    /* تأثير إزالة المنتج */
+    .cart-item.removing { animation: slideOut 0.3s ease forwards; }
+
+    /* ── بطاقة ملخص الطلب ── */
+    .summary-card {
+      background: var(--white); border-radius: 22px;
+      padding: 32px 36px;
+      box-shadow: 0 20px 60px rgba(35,44,66,0.08);
+      border: 1px solid rgba(166,99,72,0.08);
+      animation: fadeUp 0.5s 0.15s ease both;
+    }
+    .summary-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem; margin-bottom: 22px;
+      padding-bottom: 18px; border-bottom: 1px solid var(--cream2);
+    }
+    .summary-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 0; font-size: 0.88rem; color: #777;
+    }
+    .summary-row.total {
+      border-top: 1.5px solid var(--cream2);
+      margin-top: 14px; padding-top: 18px;
+      color: var(--navy); font-size: 1.05rem; font-weight: 600;
+    }
+    .summary-row.total .amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem; color: var(--clay);
+    }
+
+    /* ── شريط تقدم التوصيل المجاني ── */
+    .delivery-progress-box {
+      background: var(--cream2);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 16px 0;
+      font-size: 0.8rem;
+    }
+    .delivery-progress-box .progress-label {
+      display: flex; justify-content: space-between;
+      margin-bottom: 8px; color: var(--navy);
+    }
+    .progress-bar-bg {
+      width: 100%; height: 6px;
+      background: #ddd; border-radius: 3px; overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%; border-radius: 3px;
+      background: linear-gradient(to right, var(--clay), var(--green));
+      transition: width 0.5s ease;
+    }
+    .delivery-note {
+      margin-top: 7px; font-size: 0.75rem;
+      text-align: center; color: #888;
+    }
+
+    /* زر الدفع */
+    .checkout-btn {
+      width: 100%; margin-top: 22px; padding: 16px;
+      background: var(--navy); color: var(--white);
+      border: none; border-radius: 12px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      cursor: pointer; transition: all 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .checkout-btn::before {
+      content: ''; position: absolute; inset: 0;
+      background: var(--clay); transform: translateX(-100%);
+      transition: transform 0.4s;
+    }
+    .checkout-btn:hover::before { transform: translateX(0); }
+    .checkout-btn span { position: relative; z-index: 1; }
+    .checkout-btn:hover { transform: translateY(-2px); }
+
+    /* زر تفريغ السلة */
+    .clear-btn {
+      width: 100%; margin-top: 10px; padding: 11px;
+      background: transparent; color: #bbb;
+      border: 1px solid #eee; border-radius: 12px;
+      font-family: 'Poppins', sans-serif; font-size: 0.8rem;
+      cursor: pointer; transition: all 0.3s;
+    }
+    .clear-btn:hover { color: #e74c3c; border-color: #e74c3c; background: #fff5f5; }
+
+    .continue-bar { margin-top: 22px; text-align: center; }
+    .continue-bar a { font-size: 0.82rem; color: #aaa; text-decoration: none; transition: color 0.3s; }
+    .continue-bar a:hover { color: var(--clay); }
+
+    /* ── الأنيميشن ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-12px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideOut {
+      from { opacity: 1; transform: translateX(0) scale(1); max-height: 120px; margin-bottom: 14px; }
+      to   { opacity: 0; transform: translateX(40px) scale(0.95); max-height: 0; margin-bottom: 0; padding: 0; }
+    }
+
+    /* دائرة زخرفية خلفية */
+    .deco-circle {
+      position: fixed; width: 380px; height: 380px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(166,99,72,0.06) 0%, transparent 70%);
+      top: -90px; right: -90px;
+      pointer-events: none; z-index: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="deco-circle"></div>
+
+  <!-- ══ شريط التنقل ══ -->
+  <nav class="top-nav">
+    <a href="main.html" class="nav-brand">Ceramoria</a>
+    <a href="pottery-menu.html" class="nav-back">← Continue Shopping</a>
+  </nav>
+
+  <div class="page-wrapper">
+
+    <!-- ══ عنوان الصفحة ══ -->
+    <div class="cart-header">
+      <span class="eyebrow">Your Selection</span>
+      <h1>
+        Your Cart
+        <span class="cart-count-badge" id="header-badge">0 items</span>
+      </h1>
+    </div>
+
+    <!-- ══ محتوى الصفحة: عمودان ══ -->
+    <div id="cart-content" style="display:grid; grid-template-columns:1fr 340px; gap:35px; align-items:start;">
+
+      <!-- العمود الأيسر: قائمة المنتجات -->
+      <div>
+        <!-- حالة السلة الفارغة -->
+        <div class="empty-state" id="empty-state" style="display:none;">
+          <div class="empty-icon">🏺</div>
+          <h3>Your cart is empty</h3>
+          <p>Discover our handcrafted ceramic collections</p>
+          <a href="pottery-menu.html" class="btn-shop">Explore Collections</a>
+        </div>
+
+        <!-- قائمة المنتجات (تُملأ بـ JavaScript) -->
+        <div id="cart-list"></div>
+      </div>
+
+      <!-- العمود الأيمن: ملخص الطلب -->
+      <div class="summary-card" id="summary-card">
+        <div class="summary-title">Order Summary</div>
+
+        <!-- المجموع الفرعي -->
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="subtotal-display">0 DA</span>
+        </div>
+
+        <!-- التوصيل -->
+        <div class="summary-row">
+          <span>Delivery</span>
+          <span id="delivery-display">600 DA</span>
+        </div>
+
+        <!-- شريط التقدم نحو التوصيل المجاني -->
+        <div class="delivery-progress-box">
+          <div class="progress-label">
+            <span>Free delivery progress</span>
+            <span id="progress-pct">0%</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progress-bar" style="width:0%"></div>
+          </div>
+          <div class="delivery-note" id="delivery-note">
+            Add 15,000 DA worth of items for free delivery
+          </div>
+        </div>
+
+        <!-- المجموع الكلي -->
+        <div class="summary-row total">
+          <span>Total</span>
+          <span class="amount" id="total-display">0 DA</span>
+        </div>
+
+        <!-- زر الدفع -->
+        <button class="checkout-btn" onclick="checkout()">
+          <span>Proceed to Checkout</span>
+        </button>
+
+        <!-- زر التفريغ -->
+        <button class="clear-btn" onclick="confirmClear()">Clear entire cart</button>
+
+        <!-- رابط الاستمرار في التسوق -->
+        <div class="continue-bar">
+          <a href="pottery-menu.html">← or continue shopping</a>
+        </div>
+      </div>
+
+    </div><!-- /cart-content -->
+  </div><!-- /page-wrapper -->
+
+  <script>
+    /* ── إعدادات التوصيل ── */
+    const CART_KEY       = 'ceramoriaCart';
+    const DELIVERY_FEE   = 600;     // رسوم التوصيل بالدينار
+    const FREE_THRESHOLD = 15000;   // الحد الذي يصبح فوقه التوصيل مجاناً
+
+    /* ── دوال مساعدة ── */
+    function getCart()      { return JSON.parse(localStorage.getItem(CART_KEY)) || []; }
+    function saveCart(cart) { localStorage.setItem(CART_KEY, JSON.stringify(cart)); }
+    function fmt(n)         { return n.toLocaleString() + ' DA'; }
+
+    /* ── حساب مجموع المنتجات ── */
+    function getSubtotal() {
+      return getCart().reduce((s, i) => s + i.price, 0);
+    }
+
+    /* ── حساب رسوم التوصيل ── */
+    function getDelivery() {
+      return getSubtotal() >= FREE_THRESHOLD ? 0 : DELIVERY_FEE;
+    }
+
+    /* ── رسم الصفحة من جديد ── */
+    function render() {
+      const cart     = getCart();
+      const list     = document.getElementById('cart-list');
+      const empty    = document.getElementById('empty-state');
+      const summary  = document.getElementById('summary-card');
+      const badge    = document.getElementById('header-badge');
+
+      // تحديث عدد المنتجات
+      badge.textContent = cart.length + (cart.length === 1 ? ' item' : ' items');
+
+      if (cart.length === 0) {
+        // السلة فارغة
+        list.innerHTML = '';
+        empty.style.display = 'block';
+        summary.style.opacity = '0.4';
+        summary.style.pointerEvents = 'none';
+        updateDeliveryUI(0);
+        return;
+      }
+
+      // السلة بها منتجات
+      empty.style.display = 'none';
+      summary.style.opacity = '1';
+      summary.style.pointerEvents = 'auto';
+
+      // رسم كل منتج
+      list.innerHTML = cart.map((item, i) => `
+        <div class="cart-item" id="item-${item.id}" style="animation-delay:${i * 0.06}s">
+          ${item.img
+            ? `<img class="item-thumb" src="${item.img}" alt="${item.name}"
+                    onerror="this.style.display='none'; this.nextSibling.style.display='flex';">
+               <div class="item-thumb-placeholder" style="display:none;">🏺</div>`
+            : `<div class="item-thumb-placeholder">🏺</div>`
+          }
+          <div class="item-info">
+            <div class="item-name">${item.name || 'Ceramoria Piece'}</div>
+            <div class="item-label">Handcrafted Ceramics</div>
+          </div>
+          <div class="item-price">${fmt(item.price)}</div>
+          <button class="remove-btn" onclick="removeItem(${item.id})" title="Remove">✕</button>
+        </div>
+      `).join('');
+
+      // تحديث الأرقام
+      updateDeliveryUI(getSubtotal());
+    }
+
+    /* ── تحديث قسم التوصيل والإجمالي ── */
+    function updateDeliveryUI(subtotal) {
+      const delivery  = subtotal >= FREE_THRESHOLD ? 0 : DELIVERY_FEE;
+      const total     = subtotal + delivery;
+      const pct       = Math.min(100, Math.round((subtotal / FREE_THRESHOLD) * 100));
+      const remaining = FREE_THRESHOLD - subtotal;
+
+      // الأرقام
+      document.getElementById('subtotal-display').textContent = fmt(subtotal);
+      document.getElementById('total-display').textContent    = fmt(total);
+
+      // عرض التوصيل
+      const delivEl = document.getElementById('delivery-display');
+      if (delivery === 0) {
+        delivEl.innerHTML = '<span style="color:#27ae60; font-weight:600;">✅ Free!</span>';
+      } else {
+        delivEl.textContent = fmt(delivery);
+      }
+
+      // شريط التقدم
+      document.getElementById('progress-bar').style.width = pct + '%';
+      document.getElementById('progress-pct').textContent = pct + '%';
+
+      // رسالة التقدم
+      const note = document.getElementById('delivery-note');
+      if (delivery === 0) {
+        note.innerHTML = '<span style="color:#27ae60;">🎉 You got free delivery!</span>';
+      } else {
+        note.textContent = `Add ${remaining.toLocaleString()} DA more for free delivery`;
+      }
+    }
+
+    /* ── حذف منتج مع أنيميشن ── */
+    function removeItem(id) {
+      const el = document.getElementById('item-' + id);
+      if (!el) return;
+      el.classList.add('removing');
+      el.addEventListener('animationend', () => {
+        const cart = getCart().filter(i => i.id !== id);
+        saveCart(cart);
+        render();
+      }, { once: true });
+    }
+
+    /* ── تأكيد تفريغ السلة ── */
+    function confirmClear() {
+      if (getCart().length === 0) return;
+      if (confirm('Are you sure you want to clear your entire cart?')) {
+        saveCart([]);
+        render();
+      }
+    }
+
+    /* ── إتمام الطلب ── */
+    function checkout() {
+      if (getCart().length === 0) return;
+      const sub      = getSubtotal();
+      const delivery = getDelivery();
+      const total    = sub + delivery;
+      const delMsg   = delivery === 0 ? 'Free 🎉' : fmt(delivery);
+      alert(
+        `🎉 Order Confirmed!\n\n` +
+        `Subtotal: ${fmt(sub)}\n` +
+        `Delivery: ${delMsg}\n` +
+        `─────────────\n` +
+        `Total: ${fmt(total)}\n\n` +
+        `We will contact you shortly to confirm your order.`
+      );
+    }
+
+    /* ── استجابة الشاشات الصغيرة ── */
+    function applyLayout() {
+      const content = document.getElementById('cart-content');
+      content.style.gridTemplateColumns = window.innerWidth < 750 ? '1fr' : '1fr 340px';
+    }
+
+    window.addEventListener('resize', applyLayout);
+    applyLayout();
+    render(); // تشغيل أول مرة
+  </script>
+
+</body>
+</html>

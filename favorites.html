@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Favorites — Ceramoria</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ── المتغيرات الأساسية (نفس الهوية البصرية) ── */
+        :root {
+            --clay:   #A66348;
+            --navy:   #232C42;
+            --cream:  #F8F5F0;
+            --white:  #ffffff;
+            --accent: #E67E22;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--cream);
+            color: var(--navy);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        /* ── Header التصميم العلوي ── */
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: var(--white);
+            border-bottom: 1px solid rgba(166, 99, 72, 0.1);
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: var(--clay);
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        /* ── حاوية المنتجات ── */
+        .favorites-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 0 8% 80px 8%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* ── بطاقة المنتج المميزة ── */
+        .fav-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(35, 44, 66, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid transparent;
+        }
+
+        .fav-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--clay);
+            box-shadow: 0 20px 40px rgba(166, 99, 72, 0.1);
+        }
+
+        .fav-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 18px;
+            margin-bottom: 15px;
+        }
+
+        .fav-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            margin: 10px 0;
+        }
+
+        .fav-card .price {
+            color: var(--clay);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        /* ── أزرار التحكم ── */
+        .actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .btn-add {
+            background: var(--navy);
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .btn-add:hover {
+            background: var(--clay);
+        }
+
+        .btn-remove {
+            background: #fff1f1;
+            color: #e74c3c;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-remove:hover {
+            background: #e74c3c;
+            color: white;
+        }
+
+        /* ── حالة السلة الفارغة ── */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .empty-state h2 {
+            font-size: 2rem;
+            color: #ccc;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: var(--clay);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* تأثير الحركة عند الحذف */
+        .fade-out {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: 0.4s;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Saved Treasures</h1>
+        <p>Pieces that captured your heart</p>
+        <a href="main.html" class="back-link">← Continue Shopping</a>
+    </header>
+
+    <main class="favorites-grid" id="favoritesGrid">
+        </main>
+
+    <script src="cart-system.js"></script>
+    <script>
+        const grid = document.getElementById('favoritesGrid');
+
+        function renderFavorites() {
+            // جلب المفضلة من الـ LocalStorage (بناءً على الكود في cart-system.js)
+            const favorites = JSON.parse(localStorage.getItem('ceramoriaFavorites')) || [];
+            
+            if (favorites.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <h2>Your wishlist is empty</h2>
+                        <p>Explore our collections and tap the ❤️ icon to save items.</p>
+                    </div>`;
+                return;
+            }
+
+            grid.innerHTML = favorites.map(item => `
+                <article class="fav-card" id="fav-${item.name.replace(/\s+/g, '-')}">
+                    <img src="${item.img || 'images/placeholder.jpg'}" alt="${item.name}">
+                    <h3>${item.name}</h3>
+                    <p class="price">${item.price} DA</p>
+                    <div class="actions">
+                        <button class="btn-add" onclick="moveToCart('${item.name}', ${item.price}, '${item.img}')">
+                            Add to Cart 🛒
+                        </button>
+                        <button class="btn-remove" onclick="removeFavorite('${item.name}')" title="Remove">
+                            ✕
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function removeFavorite(name) {
+            let favorites = JSON.parse(localStorage.getItem('ceramoriaFavorites')) || [];
+            favorites = favorites.filter(i => i.name !== name);
+            localStorage.setItem('ceramoriaFavorites', JSON.stringify(favorites));
+            
+            // إضافة تأثير بصري قبل الحذف
+            const el = document.getElementById(`fav-${name.replace(/\s+/g, '-')}`);
+            el.classList.add('fade-out');
+            
+            setTimeout(() => {
+                renderFavorites();
+                // إذا كان لديكِ دالة لتحديث "Badge" القلب في القائمة العلوية
+                if(window.CeramoriaCart) window.CeramoriaCart.updateFavBadge();
+            }, 400);
+        }
+
+        function moveToCart(name, price, img) {
+            // استخدام دالة إضافة للسلة الموجودة في ملفك الأصلي
+            if(window.addToCart) {
+                // محاكاة عنصر زر ليتوافق مع دالتك الأصلية إذا لزم الأمر
+                CeramoriaCart.addItem(name, price, img);
+                alert(`${name} has been added to your cart!`);
+            }
+        }
+
+        // تشغيل العرض عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', renderFavorites);
+    </script>
+</body>
+</html>

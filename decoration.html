@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decoration Collection - Ceramoria</title>
+    <link rel="stylesheet" href="style.css">
+    <a href="favorites.html"><i class="far fa-heart"></i></a>
+    <style>
+        :root {
+            --terracotta: #A66348;
+            --indigo: #232C42;
+            --creamy: #F8F5F0;
+            --white: #ffffff;
+        }
+        body { background-color: var(--creamy); margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .page-title { text-align: center; padding: 50px 0; color: var(--indigo); font-family: 'Playfair Display', serif; font-size: 2.5rem; }
+        .products-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px; padding: 40px 5%; background: #F8F5F0;
+    }
+    article {
+      background: white; padding: 22px; border-radius: 18px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center;
+      transition: 0.35s; border: 1px solid transparent; position: relative;
+    }
+    article:hover { transform: translateY(-10px); border-color: #A66348; }
+    article img {
+      width: 100%; height: 240px; border-radius: 12px;
+      margin-bottom: 14px; object-fit: cover;
+      cursor: zoom-in; transition: transform 0.3s;
+    }
+    article img:hover { transform: scale(1.02); }
+    .fav-btn {
+      position: absolute; top: 14px; right: 14px;
+      background: white; border: none; border-radius: 50%;
+      width: 34px; height: 34px; font-size: 1rem;
+      cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: transform 0.2s;
+    }
+    .fav-btn:hover { transform: scale(1.2); }
+    .price { color: #A66348; font-weight: bold; margin: 10px 0; font-size: 1.1rem; }
+    .description { font-size: 0.83rem; color: #777; margin-bottom: 12px; }
+    .qty-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 12px; }
+    .qty-row label { font-size: 0.8rem; color: #999; }
+    .qty-row input { width: 52px; padding: 5px; text-align: center; border: 1.5px solid #ddd; border-radius: 8px; font-size: 0.88rem; }
+    .add-btn {
+      background: #A66348; color: white; border: none;
+      padding: 11px 15px; border-radius: 25px; cursor: pointer;
+      width: 100%; font-weight: 600; transition: 0.3s;
+      font-family: 'Poppins', sans-serif;
+    }
+    .add-btn:hover { background: #232C42; transform: translateY(-2px); }
+    .cart-summary {
+      position: fixed; bottom: 22px; left: 18px;
+      background: white; padding: 18px 20px; border-radius: 16px;
+      border-left: 5px solid #A66348; box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      z-index: 1000; min-width: 175px;
+    }
+    .cart-summary h4 { margin: 0 0 10px; font-family: 'Playfair Display', serif; color: #232C42; }
+    .cart-summary p { font-size: 0.82rem; color: #555; margin: 4px 0; }
+    #delivery-fee { display: block; margin-top: 5px; }
+    .view-cart-btn {
+      display: block; margin-top: 12px; background: #232C42; color: white;
+      text-decoration: none; padding: 8px 14px; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; text-align: center; transition: 0.3s;
+    }
+
+       #imagePopup {
+      display: none; position: fixed; top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.88);
+      justify-content: center; align-items: center;
+      z-index: 9999; cursor: zoom-out;
+    }
+    #bigImg {
+      max-width: 90%; max-height: 88vh;
+      border-radius: 14px; transition: transform 0.12s ease;
+    }
+    #popup-hint {
+      position: fixed; bottom: 25px; left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.55); font-size: 0.78rem;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    h2.page-title {
+      text-align: center; padding: 45px 0 10px;
+      color: #232C42; font-family: 'Playfair Display', serif; font-size: 2.2rem;
+    }
+     /* --- FOOTER --- */
+        .creative-footer { background-color: #432a23; color: #fdfaf3; padding-top: 50px; }
+        .footer-content { display: flex; justify-content: space-around; flex-wrap: wrap; padding: 40px 10%; gap: 30px; }
+        .logo-text { font-size: 2.5rem; color: #A66348; }
+        .footer-section h4 { text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; color: var(--terracotta); }
+        .footer-section ul { list-style: none; padding: 0; }
+        .footer-section ul li a { color: #fdfaf3; text-decoration: none; opacity: 0.8; transition: 0.3s; }
+        .footer-section ul li a:hover { opacity: 1; color: var(--terracotta); padding-left: 5px; }
+        .footer-bottom { text-align: center; padding: 20px; background: #331f1a; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <h2 class="page-title">Luxury Decoration</h2>
+<aside style="margin-bottom: 20px;">
+    <marquee behavior="scroll" direction="left" style="background: #fdfaf7; padding: 12px; color: #8b5e3c; font-family: 'Playfair Display', serif; border-bottom: 1px solid #d4a373;">
+        📢 Return Policy: You can return any ceramic item within 15 days. | 🚚 Shopping Guidelines: Free local delivery in Boumerdes for orders over 5000 DA!
+    </marquee>
+</aside>
+    <section class="products-container">
+
+        <article>
+            <button class="fav-btn" data-name="Vintage Floral Vase" onclick="toggleFav('Vintage Floral Vase', 7500, this)">🤍</button>
+            <img src="images/deco1.jpg" alt="Decoration 1">
+            <h4>Vintage Floral Vase</h4>
+            <p class="price">7,500 DA</p>
+            <p class="description">Intricate hand-painted patterns for a classic touch.</p>
+            <button class="add-btn" onclick="addToCart('Vintage Floral Vase', 7500, this)">Add to Cart</button>
+        </article>
+
+        <article>
+             <button class="fav-btn" data-name="Royal Arabesque Set" onclick="toggleFav('Royal Arabesque Set', 12500, this)">🤍</button>
+            <img src="images/deco2.jpg" alt="Decoration 2">
+            <h4>Royal Arabesque Set</h4>
+            <p class="price">12,500 DA</p>
+            <p class="description">Elegant porcelain pair with traditional designs.</p>
+             <button class="add-btn" onclick="addToCart('Royal Arabesque Set', 12500, this)">Add to Cart</button>
+        </article>
+
+        <article>
+            <button class="fav-btn" data-name="Sage Olive Set" onclick="toggleFav('Sage Olive Set', 11000, this)">🤍</button>
+            <img src="images/deco3.jpg" alt="Decoration 3">
+            <h4>Sage Olive Set</h4>
+            <p class="price">11,000 DA</p>
+            <p class="description">Modern dual-tone vases with delicate olive leaf motif.</p>
+             <button class="add-btn" onclick="addToCart('sage olive set', 11000, this)">Add to Cart</button>
+        </article>
+
+        <article>
+             <button class="fav-btn" data-name="Butterfly Harmony" onclick="toggleFav('Butterfly Harmony', 14000, this)">🤍</button>
+            <img src="images/deco4.jpg" alt="Decoration 4">
+            <h4>Butterfly Harmony</h4>
+            <p class="price">14,000 DA</p>
+            <p class="description">Luxury ceramic with vibrant butterflies and gold rims.</p>
+            <button class="add-btn" onclick="addToCart('Butterfly Harmony', 14000, this)">Add to Cart</button>
+        </article>
+
+        <article>
+             <button class="fav-btn" data-name="Berber Decoration Pieces" onclick="toggleFav('Berber Decoration Pieces', 16500, this)">🤍</button>
+            <img src="images/deco55.jpg" alt="Decoration 5">
+            <h4>Berber Decoration Pieces</h4>
+            <p class="price">16,500 DA</p>
+            <p class="description">A masterpiece covered in hand-painted bouquets.</p>
+             <button class="add-btn" onclick="addToCart('Berber Decoration Pieces', 16500, this)">Add to Cart</button>
+        </article>
+
+        <article>
+             <button class="fav-btn" data-name="Songbird Paradise" onclick="toggleFav('Songbird Paradise', 15500, this)">🤍</button>
+            <img src="images/deco6.jpg" alt="Decoration 6">
+            <h4>Songbird Paradise</h4>
+            <p class="price">15,500 DA</p>
+            <p class="description">Detailed art showing birds resting among blossoms.</p>
+            <button class="add-btn" onclick="addToCart('Songbird Paradise', 15500, this)">Add to Cart</button>
+        </article>
+
+        <article>
+               <button class="fav-btn" data-name="Serene Ripple Vase" onclick="toggleFav('Serene Ripple Vase', 9200, this)">🤍</button>
+            <img src="images/deco77.jpg" alt="Decoration 7">
+            <h4>Serene Ripple Vase</h4>
+            <p class="price">9,200 DA</p>
+            <p class="description">Sleek contemporary shape with smooth glaze.</p>
+            <button class="add-btn" onclick="addToCart('Serene Ripple Vase', 9200, this)">Add to Cart</button>
+        </article>
+
+        <article>
+               <button class="fav-btn" data-name="Handcrafted Trio" onclick="toggleFav('Handcrafted Trio', 6800, this)">🤍</button>
+            <img src="images/deco8.jpg" alt="Decoration 8">
+            <h4>Handcrafted Trio</h4>
+            <p class="price">6,800 DA</p>
+            <p class="description">Set of three small vessels for shelves.</p>
+            <button class="add-btn" onclick="addToCart('Handcrafted Trio', 6800, this)">Add to Cart</button>
+        </article>
+
+        <article>
+               <button class="fav-btn" data-name="Golden Flower Vase" onclick="toggleFav('Golden Flower Vase', 18000, this)">🤍</button>
+            <img src="images/deco99.jpg" alt="Decoration 9">
+            <h4>Golden Flower Vase</h4>
+            <p class="price">18,000 DA</p>
+            <p class="description">Premium ceramic with 24k gold leaf finishing.</p>
+            <button class="add-btn" onclick="addToCart('Golden Flower Vase', 18000, this)">Add to Cart</button>
+        </article>
+
+        <article>
+               <button class="fav-btn" data-name="Mirror with Ceramic Frame" onclick="toggleFav('Mirror with Ceramic Frame', 8900, this)">🤍</button>
+            <img src="images/deco100.jpg" alt="Decoration 10">
+            <h4>Mirror with Ceramic Frame</h4>
+            <p class="price">8,900 DA</p>
+            <p class="description">Reflecting traditional Algerian craftsmanship.</p>
+            <button class="add-btn" onclick="addToCart('Mirror with Ceramic Frame', 8900, this)">Add to Cart</button>
+        </article>
+
+        <article>
+               <button class="fav-btn" data-name="Artistic Key Holder" onclick="toggleFav('Artistic Key Holder', 3200, this)">🤍</button>
+            <img src="images/deco11.jpg" alt="Key Holder">
+            <h4>Artistic Key Holder</h4>
+            <p class="price">3,200 DA</p>
+            <p class="description">Ceramic wall-mounted holder for your home keys.</p>
+            <button class="add-btn" onclick="addToCart('Artistic Key Holder', 3200, this)">Add to Cart</button>
+        </article>
+
+        <article>
+               <button class="fav-btn" data-name="Incense Stick Holde" onclick="toggleFav('Incense Stick Holde', 4100, this)">🤍</button>
+            <img src="images/deco12.jpg" alt="Incense Holder">
+            <h4>Incense Stick Holder</h4>
+            <p class="price">4,100 DA</p>
+            <p class="description">Elegant base for a calming incense experience.</p>
+            <button class="add-btn"  onclick="addToCart('Incense Stick Holder', 4100, this)">Add to Cart</button>
+        </article>
+
+        <article>
+              <button class="fav-btn" data-name="Toothbrush Holder" onclick="toggleFav('Toothbrush Holder', 1200, this)">🤍</button> 
+            <img src="images/deco14.jpg" alt="Toothbrush Holder">
+            <h4>Toothbrush Holder</h4>
+            <p class="price">1,200 DA</p>
+            <p class="description">Make your inner child happy.</p>
+            <button class="add-btn" onclick="addToCart('Toothbrush Holder', 1200, this)">Add to Cart</button>
+        </article>
+
+        <article>
+               <button class="fav-btn" data-name="Single Key Holder" onclick="toggleFav('Single Key Holder', 1200, this)">🤍</button>
+            <img src="images/deco15.jpg" alt="Single Key Holder">
+            <h4>Single Key Holder</h4>
+            <p class="price">1,200 DA</p>
+            <p class="description">Decorate your entryway with a unique piece.</p>
+            <button class="add-btn" onclick="addToCart('Single Key Holder', 1200, this)">Add to Cart</button>
+        </article>
+
+        <article>
+               <button class="fav-btn" data-name="Ceramic Chessboard" onclick="toggleFav('Ceramic Chessboard', 5000, this)">🤍</button>
+            <img src="images/deco16.jpg" alt="Ceramic Chessboard">
+            <h4>Ceramic Chessboard</h4>
+            <p class="price">5,000 DA</p>
+            <p class="description">Adorn your table with a one-of-a-kind masterpiece.</p>
+            <button class="add-btn"  onclick="addToCart('Ceramic Chessboard', 5000, this)">Add to Cart</button>
+        </article>
+
+        <article>
+               <button class="fav-btn" data-name="Wooden Spoon Holder" onclick="toggleFav('Wooden Spoon Holder', 1000, this)">🤍</button>
+            <img src="images/deco17.jpg" alt="Wooden Spoon Holder">
+            <h4>Wooden Spoon Holder</h4>
+            <p class="price">1,000 DA</p>
+            <p class="description">Keep your kitchen counter clean with this amazing piece.</p>
+            <button class="add-btn" onclick="addToCart('Wooden Spoon Holder', 1000, this)">Add to Cart</button>
+        </article>
+
+    </section>
+
+    <aside class="cart-summary">
+        <h4>Shopping Cart 🛒</h4>
+        <p>Items: <strong><span id="item-count">0</span></strong></p>
+        <p>Total: <strong><span id="total-price">0</span> DA</strong></p>
+        <a href="cart.html" class="view-cart-btn">View Cart →</a>
+        <a href="main.html" style="font-size: 0.75rem; color: #A66348; font-weight: bold; text-decoration: none; display: block; margin-top: 8px;">← Back to Menu</a>
+    </aside>
+
+    <div id="imagePopup"><img id="bigImg"></div>
+
+    <script src="cart-system.js"></script>
+    
+ <script>
+    const popup  = document.getElementById('imagePopup');
+    const bigImg = document.getElementById('bigImg');
+    let scale = 1;
+
+    document.querySelectorAll('article img').forEach(img => {
+      img.addEventListener('click', () => {
+        popup.style.display = 'flex';
+        bigImg.src = img.src;
+        scale = 1;
+        bigImg.style.transform = 'scale(1)';
+      });
+    });
+    popup.addEventListener('click', e => { if (e.target === popup) popup.style.display = 'none'; });
+    popup.addEventListener('wheel', e => {
+      e.preventDefault();
+      scale = Math.max(0.5, Math.min(4, scale + (e.deltaY < 0 ? 0.12 : -0.12)));
+      bigImg.style.transform = `scale(${scale})`;
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.fav-btn').forEach(btn => {
+        if (CeramoriaCart.isFavorite(btn.dataset.name)) btn.innerText = '❤️';
+      });
+    });
+  </script>
+  <footer class="creative-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h2 class="logo-text">Ceramoria<span>.</span></h2>
+                <p>Where clay meets passion.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Access</h4>
+                <ul>
+                    <li><a href="story.html">Our Story</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Location</h4>
+                <p>UMBB, Faculty of Science</p>
+                <p>Created by Student of group 4: Benamara Asma & Taleb ilham</p>
+                <p>Belabbes Radia & Amanignou Sagara</p>
+                <p>Our Email:ab8865392@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Crafted with ❤️ ceramoria@univ-boumerdes.dz</p>
+        </div>
+    </footer>
+</body>
+</html>
+

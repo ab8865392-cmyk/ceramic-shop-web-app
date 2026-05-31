@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Ceramoria</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Modern CSS Reset & Variables */
+        :root {
+            --clay: #A66348;
+            --navy: #232C42;
+            --cream: #F8F5F0;
+        }
+
+        body, html {
+            margin: 0; padding: 0; height: 100%;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--cream);
+        }
+
+        /* Split Screen Layout */
+        .contact-container {
+            display: flex;
+            height: 100vh;
+            width: 100%;
+        }
+
+        /* Left Side: Visual & Info */
+        .contact-info {
+            flex: 1;
+            background: linear-gradient(rgba(35, 44, 66, 0.8), rgba(35, 44, 66, 0.8)), url('images/contact.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 10%;
+        }
+
+        .contact-info h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .info-item span {
+            display: block;
+            color: var(--clay);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        /* Right Side: Contact Form */
+        .contact-form-side {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px;
+        }
+
+        .form-wrapper {
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .form-wrapper h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--navy);
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .input-group input, .input-group textarea {
+            width: 100%;
+            padding: 15px 0;
+            background: none;
+            border: none;
+            border-bottom: 2px solid #ccc;
+            outline: none;
+            font-size: 1rem;
+            color: var(--navy);
+            transition: 0.3s;
+        }
+
+        /* Animation for the bottom border on focus */
+        .input-group input:focus, .input-group textarea:focus {
+            border-bottom-color: var(--clay);
+        }
+
+        .send-btn {
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .send-btn:hover {
+            background: var(--clay);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(166, 99, 72, 0.3);
+        }
+
+        /* Back to Store Link */
+        .back-link {
+            display: block;
+            margin-top: 30px;
+            color: var(--navy);
+            text-decoration: none;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Responsive Design for Mobile */
+        @media (max-width: 768px) {
+            .contact-container { flex-direction: column; }
+            .contact-info { height: 40vh; padding: 20px; }
+            .contact-form-side { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="contact-container">
+        
+        <aside class="contact-info">
+            <h1>Get in Touch</h1>
+            <div class="info-item">
+                <span>Location</span>
+                Boumerdes, Algeria
+            </div>
+            <div class="info-item">
+                <span>Email</span>
+                ceramoria@univ-boumerdes.dz
+            </div>
+            <div class="info-item">
+                <span>Follow us</span>
+                @Ceramoria_Art
+            </div>
+        </aside>
+
+        <main class="contact-form-side">
+            <div class="form-wrapper">
+                <h2>Send a Message</h2>
+                <form action="#">
+                    <div class="input-group">
+                        <input type="text" placeholder="Your Name" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="input-group">
+                        <textarea rows="4" placeholder="How can we help?"></textarea>
+                    </div>
+                    <button type="submit" class="send-btn">Send Message</button>
+                </form>
+                <a href="main.html" class="back-link">← Return to Boutique</a>
+            </div>
+        </main>
+
+    </div>
+    
+
+</body>
+</html>

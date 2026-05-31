@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Future Drops - Ceramoria</title>
+    <style>
+        /* Creative "Coming Soon" Styling */
+        body {
+            background-color: #fdfaf3;
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            color: #5D4037;
+        }
+
+        .coming-header {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .coming-header h1 {
+            font-size: 3.5rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            font-family: serif;
+        }
+
+        .coming-header p {
+            font-style: italic;
+            color: #A66348;
+            font-size: 1.1rem;
+        }
+
+        .coming-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            padding: 40px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* The Creative Card */
+        .com-card {
+            position: relative;
+            height: 450px;
+            border-radius: 25px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.03);
+            transition: 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            cursor: pointer;
+            border: 1px solid rgba(166, 99, 72, 0.1);
+        }
+
+        .com-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(93, 64, 55, 0.1);
+        }
+
+        .com-code {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            font-weight: 800;
+            color: #A66348;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 5px 10px;
+            border-radius: 10px;
+        }
+
+        /* Image Display Area */
+        .com-img-area {
+            height: 100%;
+            width: 100%;
+            background: #f9f7f2;
+        }
+
+        .com-img-area img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* تجعل الصورة تملأ المربع دون تشويه */
+            transition: 0.5s;
+        }
+
+        /* Elegant Slide-up Overlay */
+        .com-overlay {
+            position: absolute;
+            bottom: -100%; 
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(93, 64, 55, 0.92); /* Signature Brown */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #fdfaf3;
+            transition: 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+            padding: 30px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .com-card:hover .com-overlay {
+            bottom: 0;
+        }
+
+        .com-overlay h3 { 
+            font-size: 1.8rem; 
+            margin-bottom: 15px; 
+            font-family: serif;
+        }
+
+        .com-overlay p { 
+            font-size: 0.95rem; 
+            line-height: 1.7; 
+            opacity: 0.9;
+        }
+        
+        .status-badge {
+            margin-top: 25px;
+            padding: 6px 18px;
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 30px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .back-nav {
+            text-align: center;
+            padding: 60px;
+        }
+
+        .back-nav a {
+            color: #5D4037;
+            text-decoration: none;
+            font-weight: bold;
+            border-bottom: 2px solid #A66348;
+            padding-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="coming-header">
+        <h1>Coming Soon</h1>
+        <p>New handcrafted stories, currently in the kiln...</p>
+    </div>
+    <section class="coming-grid">
+        
+        <div class="com-card">
+            <div class="com-code">COM1</div>
+            <div class="com-img-area">
+                <img src="images/cc1.jpg" alt="Vintage Plate">
+            </div>
+            <div class="com-overlay">
+                <h3>Vintage Plate</h3>
+                <p>Classic textures meeting modern craftsmanship for a timeless dining experience.</p>
+                <div class="status-badge">Design Phase</div>
+            </div>
+        </div>
+
+        <div class="com-card">
+            <div class="com-code">COM2</div>
+            <div class="com-img-area">
+                <img src="images/cc2.jpg" alt="Minimalist Set">
+            </div>
+            <div class="com-overlay">
+                <h3>Minimalist Duo Set</h3>
+                <p>The perfect harmony between a deep bowl and a flat plate. Soft edges for serene rituals.</p>
+                <div class="status-badge">In Production</div>
+            </div>
+        </div>
+
+        <div class="com-card">
+            <div class="com-code">COM3</div>
+            <div class="com-img-area">
+                <img src="images/cc3.jpg" alt="Goose Soap Holder">
+            </div>
+            <div class="com-overlay">
+                <h3>Goose Soap Holder</h3>
+                <p>A graceful addition to your sanctuary, inspired by the elegance of nature.</p>
+                <div class="status-badge">Almost Ready</div>
+            </div>
+        </div>
+
+        <div class="com-card">
+            <div class="com-code">COM4</div>
+            <div class="com-img-area">
+                <img src="images/cc4.jpg" alt="Lotus Plate">
+            </div>
+            <div class="com-overlay">
+                <h3>Lotus Blossom Plate</h3>
+                <p>Delicate curves mimicking lotus petals. A piece that brings tranquility to every serving.</p>
+                <div class="status-badge">In the Kiln</div>
+            </div>
+        </div>
+
+        <div class="com-card">
+            <div class="com-code">COM5</div>
+            <div class="com-img-area">
+                <img src="images/cc5.jpg" alt="Glasses Holder">
+            </div>
+            <div class="com-overlay">
+                <h3>Eyewear Sanctuary</h3>
+                <p>A dedicated ceramic home for your glasses. Merging organization with aesthetic form.</p>
+                <div class="status-badge">Testing Prototype</div>
+            </div>
+        </div>
+
+        <div class="com-card">
+            <div class="com-code">COM6</div>
+            <div class="com-img-area">
+                <img src="images/cc6.jpg" alt="Magnetic List">
+            </div>
+            <div class="com-overlay">
+                <h3>Magnetic Grocery List</h3>
+                <p>A sleek ceramic surface that sticks to your fridge beautifully for your kitchen notes.</p>
+                <div class="status-badge">Finalizing</div>
+            </div>
+        </div>
+
+        <div class="com-card">
+            <div class="com-code">COM7</div>
+            <div class="com-img-area">
+                <img src="images/cc7.jpg" alt="Spoon Rest">
+            </div>
+            <div class="com-overlay">
+                <h3>Chef’s Spoon Rest</h3>
+                <p>Keep your surfaces clean with an artistic touch. The essential kitchen companion.</p>
+                <div class="status-badge">Coming Soon</div>
+            </div>
+        </div>
+
+    </section>
+
+    <div class="back-nav">
+        <a href="index.html">← Back to Gallery</a>
+    </div>
+
+</body>
+</html>
